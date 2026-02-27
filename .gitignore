@@ -96,6 +96,10 @@ site/
 .dmypy.json
 .pyre/
 
+
+cnn/data/
+*.csv
+cnn/data/fer2013.csv
 # Data files (uncomment if needed)
 # data/
 # memory/memory.json

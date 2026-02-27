@@ -40,7 +40,11 @@ except:
     PAGES_IMPORTED = False
     pass
 
-
+try:
+    from cnn.cnn_page import render_cnn_page
+    CNN_IMPORTED = True
+except Exception:
+    CNN_IMPORTED = False
 # ==================== CONFIGURATION ====================
 st.set_page_config(
     page_title="Agentic AI Study Planner | Ultimate Edition",
@@ -342,7 +346,8 @@ class StudyPlannerApp:
                     "✅ Mark Complete",
                     "📊 Analytics",
                     "🎯 All Plans",
-                    "📥 Export Data"
+                    "📥 Export Data",
+                    "🧠 Distraction Detector", 
                 ]
             )
             
@@ -606,6 +611,13 @@ class StudyPlannerApp:
                     st.download_button("Download CSV", csv, "schedule.csv", "text/csv")
                 else:
                     st.warning("No plan found")
+
+        elif page == "🧠 Distraction Detector":
+            if CNN_IMPORTED:
+                render_cnn_page()
+        else:
+            st.error("❌ CNN module not found. Make sure cnn/cnn_page.py exists.")
+            st.code("pip install tensorflow opencv-python pillow", language="bash")
 
 
 # ==================== MAIN ====================

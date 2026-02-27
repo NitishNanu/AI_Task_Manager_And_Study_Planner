@@ -37,7 +37,7 @@ class StudyPlannerCLI:
         
         # Configure Gemini
         genai.configure(api_key=api_key)
-        model_name = os.getenv("GEMINI_MODEL", "gemini-2.0-flash-exp")
+        model_name = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
         
         try:
             self.model = genai.GenerativeModel(model_name)

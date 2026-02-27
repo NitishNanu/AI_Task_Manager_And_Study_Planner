@@ -14,7 +14,7 @@ import json
 class APIConfig:
     """API Configuration Settings."""
     gemini_api_key: str = field(default_factory=lambda: os.getenv("GEMINI_API_KEY", ""))
-    gemini_model: str = field(default_factory=lambda: os.getenv("GEMINI_MODEL", "gemini-2.0-flash-exp"))
+    gemini_model: str = field(default_factory=lambda: os.getenv("GEMINI_MODEL", "gemini-2.0-flash-lite"))
     api_timeout: int = 30
     max_retries: int = 3
     retry_delay: float = 1.0
